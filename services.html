@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Services — S. Rajasekar Civil &amp; Structural Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d1117;
+    --ink-muted: #4a5568;
+    --ink-faint: #9aa3b0;
+    --cream: #f8f5ef;
+    --gold: #b8902a;
+    --gold-light: #e8d99a;
+    --rust: #8b3a2a;
+    --steel: #2c3e50;
+    --steel-mid: #3d5166;
+    --white: #ffffff;
+    --border: rgba(13,17,23,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4rem; height: 70px;
+    background: rgba(248,245,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 0.08em;
+    color: var(--steel); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-cta {
+    background: var(--steel); color: var(--white);
+    padding: 0.55rem 1.4rem; font-size: 0.8rem;
+    font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); }
+
+  /* PAGE HERO */
+  .page-hero {
+    background: var(--steel);
+    padding: 9rem 4rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: 'SERVICES';
+    position: absolute; right: -1rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14rem; color: rgba(255,255,255,0.03);
+    letter-spacing: 0.04em; line-height: 1; pointer-events: none;
+    white-space: nowrap;
+  }
+  .page-hero-tag {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .page-hero-tag::before { content: ''; width: 20px; height: 1.5px; background: var(--gold-light); }
+  .page-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    color: var(--white); line-height: 1.05;
+    max-width: 700px; margin-bottom: 1.2rem;
+  }
+  .page-hero h1 em { color: var(--gold-light); font-style: italic; }
+  .page-hero p {
+    font-size: 1rem; line-height: 1.8;
+    color: rgba(255,255,255,0.6); max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* STICKY TAG BAR */
+  .tag-bar-wrap {
+    position: sticky; top: 70px; z-index: 90;
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .tag-bar {
+    display: flex; align-items: center;
+    padding: 0 4rem;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tag-bar::-webkit-scrollbar { display: none; }
+  .tag-btn {
+    font-size: 0.73rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-muted);
+    border: none; background: none; cursor: pointer;
+    padding: 1.1rem 1.3rem;
+    white-space: nowrap;
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    position: relative;
+  }
+  .tag-btn:hover { color: var(--ink); }
+  .tag-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* SERVICES CONTENT */
+  .services-body { padding: 0 4rem 6rem; background: var(--cream); }
+
+  .service-section {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 340px 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .service-section:last-child { border-bottom: none; }
+
+  .service-meta { position: sticky; top: 140px; }
+  .service-tag-label {
+    display: inline-block;
+    background: var(--gold); color: var(--white);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; padding: 0.3rem 0.8rem;
+    margin-bottom: 1.3rem;
+  }
+  .service-meta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.1; color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .service-meta p {
+    font-size: 0.9rem; line-height: 1.85;
+    color: var(--ink-muted); font-weight: 300;
+  }
+  .service-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem; color: rgba(13,17,23,0.05);
+    line-height: 1; margin-top: 2rem; letter-spacing: 0.04em;
+  }
+  .consult-link {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--steel);
+    text-decoration: none; margin-top: 1.5rem;
+    border-bottom: 1.5px solid var(--steel);
+    padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+  }
+  .consult-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* RIGHT SIDE CONTENT */
+  .service-content {}
+  .service-img {
+    width: 100%; aspect-ratio: 16/9;
+    object-fit: cover;
+    filter: grayscale(15%);
+    margin-bottom: 2.5rem;
+    display: block;
+  }
+
+  .feature-list {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .feature-item {
+    background: var(--white);
+    padding: 1.4rem 1.5rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .feature-bullet {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: 6px;
+  }
+  .feature-item-text h4 {
+    font-size: 0.88rem; font-weight: 600; color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .feature-item-text p {
+    font-size: 0.78rem; line-height: 1.65; color: var(--ink-muted); font-weight: 300;
+  }
+
+  .service-note {
+    background: var(--steel);
+    padding: 1.5rem 2rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .service-note-icon { color: var(--gold-light); font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .service-note p {
+    font-size: 0.82rem; line-height: 1.75; color: rgba(255,255,255,0.7);
+  }
+  .service-note p strong { color: var(--white); }
+
+  /* CONTACT STRIP */
+  .contact-strip {
+    background: var(--gold);
+    padding: 3.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+  }
+  .contact-strip h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    color: var(--white); line-height: 1.1; max-width: 480px;
+  }
+  .contact-strip h2 em { font-style: italic; opacity: 0.85; }
+  .contact-info { display: flex; flex-direction: column; gap: 0.5rem; }
+  .contact-row {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.88rem; color: rgba(255,255,255,0.85); font-weight: 400;
+  }
+  .contact-row strong { color: var(--white); font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 0.1em; color: var(--white);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.3); margin-top: 4px; }
+
+  /* ANIM */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media(max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .page-hero { padding: 8rem 1.5rem 3.5rem; }
+    .tag-bar { padding: 0 1.5rem; }
+    .services-body { padding: 0 1.5rem 4rem; }
+    .service-section { grid-template-columns: 1fr; gap: 2rem; }
+    .service-meta { position: static; }
+    .feature-list { grid-template-columns: 1fr; }
+    .contact-strip { padding: 2.5rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">S.<span>R</span>AJASEKAR</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Consultation</a>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-tag">Full Spectrum Engineering</div>
+  <h1>Our <em>Services</em></h1>
+  <p>From government-approved construction to certified land valuations — a complete suite of civil, structural, and regulatory engineering services under one licensed practice.</p>
+</section>
+
+<!-- STICKY TAG BAR -->
+<div class="tag-bar-wrap">
+  <div class="tag-bar" id="tagBar">
+    <button class="tag-btn active" onclick="scrollToSection('construction')">Commercial / Residential</button>
+    <button class="tag-btn" onclick="scrollToSection('peb')">PEB Construction</button>
+    <button class="tag-btn" onclick="scrollToSection('approvals')">Approvals</button>
+    <button class="tag-btn" onclick="scrollToSection('interiors')">Interiors &amp; Exteriors</button>
+    <button class="tag-btn" onclick="scrollToSection('renovation')">Renovation</button>
+    <button class="tag-btn" onclick="scrollToSection('dtcp')">DTCP / RERA</button>
+    <button class="tag-btn" onclick="scrollToSection('mmda')">MMDA Approvals</button>
+    <button class="tag-btn" onclick="scrollToSection('panel')">Panel Engineer</button>
+    <button class="tag-btn" onclick="scrollToSection('steel')">Steel Structures</button>
+    <button class="tag-btn" onclick="scrollToSection('valuer')">Approved Valuers</button>
+    <button class="tag-btn" onclick="scrollToSection('valuation')">Valuation</button>
+  </div>
+</div>
+
+<!-- ALL SERVICES -->
+<div class="services-body">
+
+  <!-- 01 COMMERCIAL / RESIDENTIAL -->
+  <div class="service-section" id="construction">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 01</div>
+      <h2>Commercial &amp; Residential Construction</h2>
+      <p>Comprehensive structural design, project management, and construction execution for commercial complexes, apartment buildings, independent villas, and institutional projects across Tamil Nadu.</p>
+      <div class="service-number">01</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1000&q=80&fit=crop" alt="Commercial construction"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Structural Design &amp; Drawing</h4>
+            <p>Detailed RCC structural drawings compliant with BIS codes and local body requirements.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Project Management</h4>
+            <p>End-to-end site supervision from foundation to roofing, ensuring timelines and quality benchmarks.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Commercial Complexes</h4>
+            <p>Shopping malls, office buildings, showrooms, hospitals, and institutional structures.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Residential Buildings</h4>
+            <p>Individual homes, villas, row houses, apartment complexes, and plotted developments.</p>
+          </div>
+        </div>
+      </div>
+      <div class="service-note">
+        <div class="service-note-icon">★</div>
+        <p><strong>Government Registered:</strong> All construction is certified under Tamil Nadu building regulations with licensed plan approval and completion certification.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 PEB -->
+  <div class="service-section" id="peb">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 02</div>
+      <h2>PEB Construction</h2>
+      <p>Pre-Engineered Building systems designed for maximum span, minimal material, and rapid installation. Ideal for industrial, warehousing, and large commercial applications.</p>
+      <div class="service-number">02</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&q=80&fit=crop" alt="PEB industrial structure"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Warehouses &amp; Factories</h4>
+            <p>Large-span clear height buildings with customised bay spacing and column-free interiors.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Rapid Installation</h4>
+            <p>Fabricated off-site and erected on-site with significantly faster timelines than conventional construction.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Cost Efficiency</h4>
+            <p>Optimised material usage through computer-aided design reduces overall construction cost by 20–30%.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Structural Certification</h4>
+            <p>All PEB designs are structurally certified and comply with IS standards for wind, seismic, and live loads.</p>
+          </div>
+        </div>
+      </div>
+      <div class="service-note">
+        <div class="service-note-icon">★</div>
+        <p><strong>Application areas:</strong> Automobile showrooms, logistics hubs, cold storage facilities, textile mills, and agro-processing units.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 APPROVALS -->
+  <div class="service-section" id="approvals">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 03</div>
+      <h2>Statutory Approvals</h2>
+      <p>Expert navigation of the Tamil Nadu regulatory landscape. Full documentation preparation, filing, and follow-up with government bodies for all types of building and layout approvals.</p>
+      <div class="service-number">03</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1000&q=80&fit=crop" alt="Approvals documentation"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Plan Approval</h4>
+            <p>Preparation and submission of building plans to local bodies — Panchayat, Municipality, and Corporation.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Layout Approval</h4>
+            <p>DTCP and CMDA layout approval for residential and commercial plot subdivisions.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Completion Certificates</h4>
+            <p>Obtaining occupancy and completion certificates after construction as per approved plans.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>NOC &amp; Clearances</h4>
+            <p>Fire NOC, TNPCB clearance, and airport authority NOC for eligible projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 INTERIORS & EXTERIORS -->
+  <div class="service-section" id="interiors">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 04</div>
+      <h2>Interiors &amp; Exteriors</h2>
+      <p>Design and execution of interior and exterior spaces that balance aesthetic vision with structural integrity, material quality, and budget efficiency.</p>
+      <div class="service-number">04</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1000&q=80&fit=crop" alt="Interior design"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Residential Interiors</h4>
+            <p>Living spaces, kitchens, bedrooms, bathrooms — fully designed and executed with premium finishes.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Commercial Interiors</h4>
+            <p>Office layouts, retail fit-outs, hotel lobbies, restaurants, and institutional interiors.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Facade &amp; Exterior Design</h4>
+            <p>Building facades, external cladding, compound walls, gate designs, and landscape integration.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>3D Visualisation</h4>
+            <p>Photo-realistic 3D renders and walkthroughs before execution for client approval.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 RENOVATION -->
+  <div class="service-section" id="renovation">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 05</div>
+      <h2>Renovation</h2>
+      <p>Structural and cosmetic renovation of existing buildings — with assessment, planning, and certified execution to bring older structures to current standards.</p>
+      <div class="service-number">05</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1000&q=80&fit=crop" alt="Renovation works"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Structural Assessment</h4>
+            <p>Non-destructive testing and load assessment of existing RCC and masonry structures.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Floor Addition</h4>
+            <p>Feasibility study and structural strengthening for additional floor construction on existing buildings.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Retrofitting</h4>
+            <p>Seismic and structural retrofitting of older or damaged buildings to restore load-bearing capacity.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Cosmetic Renovation</h4>
+            <p>Flooring, painting, false ceiling, plumbing, and electrical upgrades with project management.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 DTCP / RERA -->
+  <div class="service-section" id="dtcp">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 06</div>
+      <h2>DTCP / RERA</h2>
+      <p>Specialised expertise in Directorate of Town and Country Planning (DTCP) layout approvals and Real Estate Regulatory Authority (RERA) registration for real estate projects in Tamil Nadu.</p>
+      <div class="service-number">06</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1000&q=80&fit=crop" alt="DTCP RERA approvals"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>DTCP Layout Approval</h4>
+            <p>Preparation of site plans, zoning compliance documents, and submission to DTCP regional offices.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>RERA Registration</h4>
+            <p>End-to-end RERA project and agent registration including documentation, disclosures, and filing.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Compliance Management</h4>
+            <p>Ongoing quarterly disclosures and compliance submissions required under RERA norms.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Title &amp; Land Use</h4>
+            <p>Verification of land use, patta, chitta, and encumbrance certificate for approval eligibility.</p>
+          </div>
+        </div>
+      </div>
+      <div class="service-note">
+        <div class="service-note-icon">★</div>
+        <p><strong>Mandatory for all real estate projects</strong> with more than 8 units or 500 sqm of development under the Real Estate (Regulation and Development) Act, 2016.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 MMDA APPROVALS -->
+  <div class="service-section" id="mmda">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 07</div>
+      <h2>MMDA Approvals</h2>
+      <p>Madurai Metropolitan Development Authority approvals for construction, layout, and development projects within the MMDA jurisdiction — handled with in-depth knowledge of local regulations.</p>
+      <div class="service-number">07</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1000&q=80&fit=crop" alt="Urban development Madurai"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Building Plan Approval</h4>
+            <p>Submission and approval of residential and commercial building plans within MMDA jurisdiction.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Master Plan Compliance</h4>
+            <p>Ensuring FSI, setback, height, and land use compliance as per MMDA Master Plan 2031.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>High-Rise Clearance</h4>
+            <p>Special clearances for buildings exceeding prescribed heights under MMDA norms.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Change of Land Use</h4>
+            <p>Filing and processing of CLU applications for conversion of agricultural or other land.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 PANEL ENGINEER -->
+  <div class="service-section" id="panel">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 08</div>
+      <h2>Panel Engineer — District Collectorate</h2>
+      <p>Government-appointed Class 1A Panel Engineer under the District Collectorate, Tamil Nadu. Authorised to certify structures for government and legal purposes.</p>
+      <div class="service-number">08</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1000&q=80&fit=crop" alt="Government certification"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Government Certification</h4>
+            <p>Issuing structural safety certificates for government purposes including court proceedings and land tribunals.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>PWD-Registered Engineer</h4>
+            <p>Registered with the Tamil Nadu Public Works Department — eligible for all government project submissions.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Legal &amp; Court Reports</h4>
+            <p>Expert witness and technical reports for civil court, district court, and high court cases involving property and structures.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Insurance &amp; Bank Reports</h4>
+            <p>Structural safety reports accepted by major banks, insurance companies, and financial institutions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="service-note">
+        <div class="service-note-icon">★</div>
+        <p><strong>Class 1A designation</strong> is the highest category under the Tamil Nadu Govt. PF system — authorising certification of structures of unlimited scale and value.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 09 STEEL STRUCTURES -->
+  <div class="service-section" id="steel">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 09</div>
+      <h2>Steel Structures</h2>
+      <p>Design, fabrication coordination, and erection supervision of structural steel frameworks for industrial facilities, commercial projects, bridges, and infrastructure.</p>
+      <div class="service-number">09</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=1000&q=80&fit=crop" alt="Steel structures"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Structural Steel Design</h4>
+            <p>IS 800-based design of portal frames, trusses, gantry girders, and composite structures.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Industrial Structures</h4>
+            <p>Factory sheds, material handling platforms, mezzanine floors, and equipment support structures.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Connection Design</h4>
+            <p>Welded and bolted connection design with shop drawings for fabrication.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Erection Supervision</h4>
+            <p>On-site supervision of steel erection ensuring alignment, safety, and quality assurance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 APPROVED VALUERS -->
+  <div class="service-section" id="valuer">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 10</div>
+      <h2>Approved Valuers</h2>
+      <p>Government-approved Valuer for Land &amp; Building under Tamil Nadu Govt. PF — providing court-accepted, bank-endorsed, and insurance-recognised property valuations.</p>
+      <div class="service-number">10</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1000&q=80&fit=crop" alt="Property valuation"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Bank Loan Valuations</h4>
+            <p>Empanelled with leading nationalised and private banks for property valuation for mortgage purposes.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Court-Accepted Reports</h4>
+            <p>Valuation reports accepted by civil and high courts in property dispute and settlement cases.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Insurance Valuations</h4>
+            <p>Reinstatement value reports for property insurance purposes accepted by all major insurers.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Estate &amp; Tax Purposes</h4>
+            <p>Market value and fair value assessments for wealth tax, estate planning, and transaction purposes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11 VALUATION -->
+  <div class="service-section" id="valuation">
+    <div class="service-meta">
+      <div class="service-tag-label">Service 11</div>
+      <h2>Valuation — Land &amp; Building</h2>
+      <p>Detailed and methodologically sound valuation of land parcels, residential buildings, commercial properties, industrial assets, and agricultural land across Tamil Nadu.</p>
+      <div class="service-number">11</div>
+      <a href="#contact" class="consult-link">Request Consultation →</a>
+    </div>
+    <div class="service-content">
+      <img class="service-img" src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=1000&q=80&fit=crop" alt="Land valuation"/>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Land Valuation</h4>
+            <p>Assessment using comparable sales, development potential, and government guideline value methods.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Building Valuation</h4>
+            <p>Depreciated replacement cost and income capitalisation methods for residential and commercial structures.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Agricultural Land</h4>
+            <p>Valuation of agriculture, horticulture, and plantations including yield-based income capitalisation.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-bullet"></div>
+          <div class="feature-item-text">
+            <h4>Industrial Property</h4>
+            <p>Plant &amp; machinery, factory premises, and industrial assets valuation for acquisition and legal purposes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="service-note">
+        <div class="service-note-icon">★</div>
+        <p><strong>Methodology:</strong> All valuations follow IVS (International Valuation Standards) and guidelines issued by the Institution of Valuers, India — ensuring credibility and acceptance.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /services-body -->
+
+<!-- CONTACT STRIP -->
+<section class="contact-strip" id="contact">
+  <h2>Ready to Build or Need an Approval?<br><em>Let's Talk.</em></h2>
+  <div class="contact-info">
+    <div class="contact-row">
+      <span>📞</span>
+      <div><strong>+91 98765 43210</strong> · Primary Contact</div>
+    </div>
+    <div class="contact-row">
+      <span>✉</span>
+      <div><strong>rajasekar.engineer@gmail.com</strong></div>
+    </div>
+    <div class="contact-row">
+      <span>📍</span>
+      <div><strong>No. 12, Anna Nagar, Madurai – 625 020</strong>, Tamil Nadu</div>
+    </div>
+    <div class="contact-row">
+      <span>🕐</span>
+      <div>Mon – Sat · 9:00 AM – 6:00 PM</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">S.<span>R</span>AJASEKAR</div>
+    <div class="footer-tagline">Licensed Civil &amp; Structural Engineer · Madurai, Tamil Nadu</div>
+    <div class="footer-copy" style="margin-top:8px;">© 2025 S. Rajasekar Engineering Services. All rights reserved.</div>
+  </div>
+  <nav class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="index.html#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</footer>
+
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const offset = 140;
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  // Active tag on scroll
+  const sections = ['construction','peb','approvals','interiors','renovation','dtcp','mmda','panel','steel','valuer','valuation'];
+  const btns = document.querySelectorAll('.tag-btn');
+
+  function updateActive() {
+    let current = sections[0];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 160) current = id;
+    });
+    btns.forEach((btn, i) => {
+      btn.classList.toggle('active', sections[i] === current);
+    });
+    // Auto-scroll active tag into view
+    const activeBtn = document.querySelector('.tag-btn.active');
+    if (activeBtn) {
+      activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+
+  // Reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 70);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
